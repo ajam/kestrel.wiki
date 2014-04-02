@@ -106,4 +106,4 @@ Run
 swoop config
 ````
 
-Next: Read [its wiki](http://github.com/mhkeller/snowy-owl-cli/wiki) for usage details.
+Next: Read [its instructions](http://github.com/mhkeller/snowy-owl-cli) for usage details.
