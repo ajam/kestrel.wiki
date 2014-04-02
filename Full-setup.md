@@ -100,7 +100,7 @@ npm install snowy-owl-cli -g
 
 ### Configure it
 
-Run
+Follow the prompts after running:
 
 ````
 swoop config
