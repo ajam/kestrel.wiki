@@ -52,7 +52,7 @@ sudo pip install awscli
 
 ### Configure it
 
-Open up `config.json` and [set your values](https://github.com/mhkeller/snowy-owl/#server-configuration). If you want to publish your files to S3, [set up your aws credentials](https://github.com/mhkeller/snowy-owl#aws-configuration).
+Rename `config.sample.json` to `config.json` and [set your values](https://github.com/mhkeller/snowy-owl/#server-configuration). If you want to publish your files to S3, [set up your aws credentials](https://github.com/mhkeller/snowy-owl#aws-configuration).
 
 ### Set up the listening server as a service
 
