@@ -2,7 +2,7 @@ The full Snowy Owl setup requires three things:
 
 1. A GitHub "team" designating members who have S3 publish privileges.
 2. A server running Snowy Owl Server. This will mirror your watched projects and be your staging web server for them. It will also deploy your projects to S3.
-3. The Professor Blastoff command-line interface installed on your local machine.
+3. The command-line interface installed on your local machine.
 
 
 ## 1. Creating a GitHub team for publishers
@@ -100,7 +100,11 @@ npm install snowy-owl-cli -g
 
 ### Configure it
 
-Follow the prompts after running:
+Running `swoop config` will let you enter your settings. Each person installing the cli should have their own access token in order to initialize new projects. `swoop init` will create a new repository and set up the web hook for the Snowy Owl server to listen to commits. 
+
+They can generate the access token by going into their GitHub account settings and clicking on [Applications](https://github.com/settings/applications) and then [Generate new token](https://github.com/settings/tokens/new). The token should have `public_repo` and `write:repo_hook`. If you are going to be using private repos, also check `repo`.
+
+You can skip this step if you want to do this manually or you don't want someone to create repos and hooks. Normal committing and deploying will work without it.
 
 ````
 swoop config
