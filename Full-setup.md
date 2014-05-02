@@ -5,15 +5,15 @@ The full Snowy Owl setup requires three things:
 3. The command-line interface installed on your local machine.
 
 
-## 1. Creating a GitHub team for publishers
+## 1. Create a GitHub access token and "Publishers" team
 
-Go to your organization's "Teams" page, make a new team with your desired name and add your members. You'll need the team id. It's okay though because you'll be using the access token in `config.json` when configuring your server.
+To generate an access token, go to the [Applications panel](https://github.com/settings/applications) of your account settings. The permissions it needs are `read:org`. Make note of this token since you'll need to enter it for `config.json` since it will be used to authenticate if users are on the publishers team when you run the server.
 
-You can use the GitHub API to retrieve the list your organization's teams from the following url, replacing `:org` with your organization's name and `:access_token` with an administrator's access token who is also a member of the publishers team.
+To make a team, go to your organization's "Teams" page, choose your desired name and add your members. You'll need to get the team id, which we'll add to the config file later.
+
+To get the team id, use the GitHub API to retrieve the list of your organization's teams from the following url, replacing `:org` with your organization's name and `:access_token` with an administrator's access token you made earlier. Note: the account that owns the access token also has to be a member of the team.
 
 <https://api.github.com/orgs/:org/teams?access_token=:access_token>
-
-To generate an access token, go to the [Applications panel](https://github.com/settings/applications) of your account settings. The permissions it needs are `repo`, `write:repo_hook` and `read:org`. Make note of this token since you'll need to enter it for `config.json` since it will be used to authenticate if users are on the publishers team when you run the server.
 
 ## 2. Setting up the server
 
@@ -78,14 +78,19 @@ Add this line in your file. This assume Forever module was installed in `/usr/bi
 
 ### Start the preview server
 
+Install the previewer
+
 ````
-forever start /home/ubuntu/tasks/snowy-owl/node_modules/git-static-diffuse/examples/server.js --repositories /home/ubuntu/tasks/snowy-owl/repositories
+sudo npm install -g git-static-diffuse
+````
+````
+forever start /usr/bin/moire start --repositories /home/ubuntu/tasks/snowy-owl/repositories
 ````
 
 And, like we did before, make sure it starts on reboot
 
 ````
-@reboot /usr/bin/forever start /home/ubuntu/tasks/snowy-owl/node_modules/git-static-diffuse/examples/server.js --repositories /home/ubuntu/tasks/snowy-owl/repositories
+@reboot /usr/bin/forever start /usr/bin/moire start --repositories /home/ubuntu/tasks/snowy-owl/repositories
 ````
 
 Make sure the ports you've selected for each of these servers is open. The listener defaults to `9001` and the staging server port `3000`.
