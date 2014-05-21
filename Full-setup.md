@@ -1,7 +1,7 @@
-The full Snowy Owl setup requires three things:
+The full Snow Owl setup requires three things:
 
 1. A GitHub "team" designating members who have S3 publish privileges.
-2. A server running Snowy Owl Server. This will mirror your watched projects and be your staging web server for them. It will also deploy your projects to S3.
+2. A server running Snow Owl Server. This will mirror your watched projects and be your staging web server for them. It will also deploy your projects to S3.
 3. The command-line interface installed on your local machine.
 
 
@@ -40,8 +40,8 @@ I like to install things in a folder called `tasks` .
 ````
 mkdir tasks
 cd tasks
-git clone https://github.com/mhkeller/snowy-owl
-cd snowy-owl && sudo npm install
+git clone https://github.com/mhkeller/snow-owl
+cd snow-owl && sudo npm install
 ````
 
 ### Install the AWS CLI for publishing to S3
@@ -52,7 +52,7 @@ sudo pip install awscli
 
 ### Configure it
 
-Rename `config.sample.json` to `config.json` and [set your values](https://github.com/mhkeller/snowy-owl/#server-configuration). If you want to publish your files to S3, [set up your aws credentials](https://github.com/mhkeller/snowy-owl#aws-configuration).
+Rename `config.sample.json` to `config.json` and [set your values](https://github.com/mhkeller/snow-owl/#server-configuration). If you want to publish your files to S3, [set up your aws credentials](https://github.com/mhkeller/snow-owl#aws-configuration).
 
 ### Set up the listening server as a service
 
@@ -65,7 +65,7 @@ npm install forever -g
 This will set up the sever that listens for changes in GitHub to run all the time. The paths assume you've installed it on Ubuntu 12.04, your username is `ubuntu` and you've installed the server files in a folder called `tasks`
 
 ````
-forever start /home/ubuntu/tasks/snowy-owl/src/server.js
+forever start /home/ubuntu/tasks/snow-owl/src/server.js
 ````
 
 Also make sure the server starts up on reboot by opening up your crontab with `crontab -e`
@@ -73,7 +73,7 @@ Also make sure the server starts up on reboot by opening up your crontab with `c
 Add this line in your file. This assume Forever module was installed in `/usr/bin/`. To test on your machine, run `which forever`.
 
 ````
-@reboot /usr/bin/forever start /home/ubuntu/tasks/snowy-owl/src/server.js
+@reboot /usr/bin/forever start /home/ubuntu/tasks/snow-owl/src/server.js
 ````
 
 ### Start the preview server
@@ -84,13 +84,13 @@ Install the previewer
 sudo npm install -g git-static-diffuse
 ````
 ````
-forever start /usr/bin/moire start --repositories /home/ubuntu/tasks/snowy-owl/repositories
+forever start /usr/bin/moire start --repositories /home/ubuntu/tasks/snow-owl/repositories
 ````
 
 And, like we did before, make sure it starts on reboot
 
 ````
-@reboot /usr/bin/forever start /usr/bin/moire start --repositories /home/ubuntu/tasks/snowy-owl/repositories
+@reboot /usr/bin/forever start /usr/bin/moire start --repositories /home/ubuntu/tasks/snow-owl/repositories
 ````
 
 Make sure the ports you've selected for each of these servers is open. The listener defaults to `9001` and the staging server port `3000`.
@@ -100,12 +100,12 @@ Make sure the ports you've selected for each of these servers is open. The liste
 ### Install the CLI on the machine you'll be editing and committing code from.
 
 ````
-npm install snowy-owl-cli -g
+npm install snow-owl-cli -g
 ````
 
 ### Configure it
 
-Running `swoop config` will let you enter your settings. Each person installing the cli should have their own access token in order to initialize new projects. `swoop init` will create a new repository and set up the web hook for the Snowy Owl server to listen to commits. 
+Running `swoop config` will let you enter your settings. Each person installing the cli should have their own access token in order to initialize new projects. `swoop init` will create a new repository and set up the web hook for the Snow Owl server to listen to commits. 
 
 They can generate the access token by going into their GitHub account settings and clicking on [Applications](https://github.com/settings/applications) and then [Generate new token](https://github.com/settings/tokens/new). The token should have `public_repo` and `write:repo_hook`. If you are going to be using private repos, also check `repo`.
 
@@ -115,4 +115,4 @@ You can skip this step if you want to do this manually or you don't want someone
 swoop config
 ````
 
-Next: Read [its instructions](http://github.com/mhkeller/snowy-owl-cli) for usage details.
+Next: Read [its instructions](http://github.com/mhkeller/snow-owl-cli) for usage details.
