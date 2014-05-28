@@ -105,7 +105,7 @@ npm install snow-owl-cli -g
 
 ### Configure it
 
-Running `swoop config` will let you enter your settings. Each person installing the cli should have their own access token in order to initialize new projects. `swoop init` will create a new repository and set up the web hook for the Snow Owl server to listen to commits. 
+Running `swoop config` will let you enter your settings. Each person installing the cli should have their own access token in order to initialize new projects. `swoop init` will create a new repository and set up the web hook for the Kestrel server to listen to commits. 
 
 They can generate the access token by going into their GitHub account settings and clicking on [Applications](https://github.com/settings/applications) and then [Generate new token](https://github.com/settings/tokens/new). The token should have `public_repo` and `write:repo_hook`. If you are going to be using private repos, also check `repo`.
 
@@ -115,4 +115,4 @@ You can skip this step if you want to do this manually or you don't want someone
 swoop config
 ````
 
-Next: Read [its instructions](http://github.com/mhkeller/snow-owl-cli) for usage details.
+You'll want to set whether you're creating repos under and organization or an individual
