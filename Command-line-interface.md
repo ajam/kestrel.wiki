@@ -1,4 +1,4 @@
-# Installing the Kestrel Command-line interface
+# Installing the Kestrel CLI
 
 The second part of Kestrel is how you actually interface with it. 
 
