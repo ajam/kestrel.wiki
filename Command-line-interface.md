@@ -1,0 +1,62 @@
+# Installing the Kestrel Command-line interface
+
+The second part of Kestrel is how you actually interface with it. 
+
+## 1. Install NodeJS
+
+To install, you need NodeJS, which you can either install with homebrew with
+
+````
+brew install node
+````
+
+Or with the package installer from <http://nodejs.org/>. 
+
+## 2. Install Kestrel-cli
+
+Install the package with the `-g` flag, meaning that you want the command-line version:
+
+````
+npm install -g kestrel-cli
+````
+
+If you need to upgrade run:
+
+````
+npm upgrade -g kestrel-cli
+````
+
+## 3. Configure
+
+All commands are available by typing `swoop [command]` and works on a system of prompts. But more on that later. For now, just run `swoop config` and you'll be asked to fill out all the necessary configuration parameters. Which are...
+
+| Name       | Default | Options | Type | Description  |
+| ------------- |:-------------:|:----:|:----:| :-----|
+| GitHub account type      | '' | `org` or `individual` | string | Is your GitHub account that you'll be pushing to an organization or an individual account? |
+| Account name      | '' | anything | string | The name of that account |
+| Login method      | `'https'` | `https` or `ssh` | string | How do you connect to GitHub? Through https or through an ssh key? |
+| Private repos by default      | `false` | `true` or `false` | boolean | When you create a repo with `swoop init` should it be private |
+| Server url      | '' |  | string | The URL of your Kestrel Server. Something like http://54.112.32.32:9001 |
+| Sync deploy trigger      | '' | anything | string | The keyword that will trigger a deployment to S3. This will "sync" your files, only modifying changed files |
+| Enable hard deploy      | `false` | `true` or `false` | boolean | Enable a deploy trigger that will overwrite existing S3 files and delete S3 files that don't exist in your repo. |
+| Hard deploy trigger      | '' | anything | string | The keyword that will trigger a hard deploy, if enabled. |
+| Default S3 path      | `'2014'` | anything | string | The folder on S3 where you put your repos be default |
+| Archive repo name      | `'archive'` | anything | string | If you want to archive your projects as branches in another GitHub repo, put the name of that repo here. |
+
+Running `swoop config` and saving these options will store a file called `kestrel-config.json` in `~/.conf/`. If the `~/.conf/` folder doesn't exist already, it will be created.
+
+## 3. Usage
+
+All commands are available by typing `swoop [command]` and they are:
+
+* `config` - Set up configuration
+* `init` - Init a new Kestrel project, runs `git init`, creates GitHub repo, adds webhook to Kestrel server.
+* `hook` - For an existing GitHub repo, just add a webhook to the Kestrel Server
+* `deploy` - Publish to S3
+* `archive` - Push a branch of this repo to a new branch on the `archive` repo.
+
+// TK more documentation on each of these things.
+
+
+
+
