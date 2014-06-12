@@ -49,10 +49,10 @@ Running `swoop config` and saving these options will store a file called `kestre
 
 All commands are available by typing `swoop [command]` and they are:
 
-* `config` - Set up configuration
+* `config` - Set up configuration.
 * `init` - Init a new Kestrel project, runs `git init`, creates GitHub repo, adds webhook to Kestrel server.
-* `hook` - For an existing GitHub repo, just add a webhook to the Kestrel Server
-* `deploy` - Publish to S3
+* `hook` - For an existing GitHub repo, just add a webhook to the Kestrel Server.
+* `deploy` - Publish to S3.
 * `archive` - Push a branch of this repo to a new branch on the `archive` repo.
 
 // TK more documentation on each of these things.
