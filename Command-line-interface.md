@@ -20,7 +20,7 @@ Install the package with the `-g` flag, meaning that you want the command-line v
 npm install -g kestrel-cli
 ````
 
-If you need to upgrade run:
+To upgrade, run:
 
 ````
 npm upgrade -g kestrel-cli
