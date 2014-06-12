@@ -32,16 +32,16 @@ All commands are available by typing `swoop [command]` and works on a system of 
 
 | Name       | Default | Options | Type | Description  |
 | ------------- |:-------------:|:----:|:----:| :-----|
-| GitHub account type      | '' | `org` or `individual` | string | Is your GitHub account that you'll be pushing to an organization or an individual account? |
-| Account name      | '' | anything | string | The name of that account |
-| Login method      | `'https'` | `https` or `ssh` | string | How do you connect to GitHub? Through https or through an ssh key? |
+| GitHub account type      | "" | `"org"` or `"individual"` | string | Is your GitHub account that you'll be pushing to an organization or an individual account? |
+| Account name      | "" | anything | string | The name of that account |
+| Login method      | `"https"` | `"https"` or `"ssh"` | string | How do you connect to GitHub? Through https or through an ssh key? |
 | Private repos by default      | `false` | `true` or `false` | boolean | When you create a repo with `swoop init` should it be private |
-| Server url      | '' |  | string | The URL of your Kestrel Server. Something like http://54.112.32.32:9001 |
-| Sync deploy trigger      | '' | anything | string | The keyword that will trigger a deployment to S3. This will "sync" your files, only modifying changed files |
+| Server url      | "" |  | string | The URL of your Kestrel Server. Something like `"http://54.112.32.32:9001"` |
+| Sync deploy trigger      | "" | anything | string | The keyword that will trigger a deployment to S3. This will "sync" your files, only modifying changed files |
 | Enable hard deploy      | `false` | `true` or `false` | boolean | Enable a deploy trigger that will overwrite existing S3 files and delete S3 files that don't exist in your repo. |
-| Hard deploy trigger      | '' | anything | string | The keyword that will trigger a hard deploy, if enabled. |
+| Hard deploy trigger      | "" | anything | string | The keyword that will trigger a hard deploy, if enabled. |
 | Default S3 path      | `'2014'` | anything | string | The folder on S3 where you put your repos be default |
-| Archive repo name      | `'archive'` | anything | string | If you want to archive your projects as branches in another GitHub repo, put the name of that repo here. |
+| Archive repo name      | `"archive"` | anything | string | If you want to archive your projects as branches in another GitHub repo, put the name of that repo here. |
 
 Running `swoop config` and saving these options will store a file called `kestrel-config.json` in `~/.conf/`. If the `~/.conf/` folder doesn't exist already, it will be created.
 
