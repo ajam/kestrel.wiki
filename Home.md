@@ -1,3 +1,5 @@
-Snowy Owl is a combination of a listening server and a command-line interface. It requires Node.js, which you can install on your local machine usually with a package installer from <http://nodejs.org/>.
+Kestrel is a combination of a listening server, which you usually install on a cloud server, and a command-line interface, which each person using the system will install on his or her computer. Both of them require Node.js.
 
-#### To get everything running, check out the [[full setup]] instructions.
+### Installation chapters
+* [[Server]]
+* [[Command-line interface]]
