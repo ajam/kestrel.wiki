@@ -1,4 +1,6 @@
-The full Snow Owl setup requires three things:
+# Installing Kestrel Server
+
+The Kestrel Server setup requires three things:
 
 1. A GitHub "team" designating members who have S3 publish privileges.
 2. A server running Snow Owl Server. This will mirror your watched projects and be your staging web server for them. It will also deploy your projects to S3.
