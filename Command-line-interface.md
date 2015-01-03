@@ -47,14 +47,45 @@ Running `swoop config` and saving these options will store a file called `kestre
 
 ## 3. Usage
 
-All commands are available by typing `swoop [command]` and they are:
+All commands are available by typing `swoop [command]`. They are:
 
 * `config` - Set up configuration.
-* `init` - Init a new Kestrel project, runs `git init`, creates GitHub repo, creates `.kestrel` folder, adds webhook to Kestrel server.
+* `init` - Init a new Kestrel project.
 * `deploy` - Publish to S3.
 * `archive` - Push a branch of this repo to a new branch on the `archive` repo.
-* `unschedule` - Clear a previously scheduled deploy.
+* `unschedule` - Clear all previously scheduled deploys on an environment-specific basis.
 
+### Initing
 
+When you start a project, you'll want to run `swoop init`, which will do three things:
 
+* Runs `git init`
+* Creates a `.kestrel` folder in your local repo.
+* Creates a remote GitHub repo an sets the remote.
+* Adds a webhook on this newly created repo to the Kestrel Server. The webhook is the link that watches the repo for changes and pulls them down to the Kestrel Server.
 
+### Deploying
+
+You'll be prompted for the following info:
+
+* bucket_environment — `staging` or `prod` environment as set in the config.
+* trigger_type — `sync` or `hard` deploy method. `sync` will do what it sounds life it does but it won't remove any files. `hard` will sync **and** remove remote files that don't exist locally.
+* local_path — What folder do you want to push. This can be a subdirectory such as `project/audio`.
+* remote_path — Where do you want to put it on S3? 
+* when — The time to schedule a deploy in YYYY-MM-DD HH:MM format, 24-hour clock.
+
+#### Scheduling
+
+Each environment, production and staging, has its own scheduling queue. You can schedule a deployment for a time in the future. All times are in the timezone you define in the config. Only one deployment per environment can be schedule at a time. Any double scheduling will overwrite the first. For instance, you deploy to staging with a timestamp of `2015-04-01 14:00` and then, also to staging, with `2015-04-01 14:30`. The second scheduling will overwrite the first.
+
+If you were to schedule the second deploy to the production server, both deployments will run.
+
+### Unscheduling
+
+You can clear an environment's queue by running `swoop unschedule`. You'll be prompted for the environment and the sync trigger. The sync trigger is required a security measure — if you need a password to deploy, you need one to cancel deployments.
+
+### Archive
+
+One way to archive repos is to add them as a branch on a predesignated `archive` repo, which you can set in your config. Run `swoop archive` and you'll be asked which branch in your current repo you want to archive and what name you want to give it on the archive repo. For example, `master:2014_projectname` will take the current master branch and give it a proper name on the archive repo.
+
+You can also set this with flags such as `swoop archive -b master:2014_projectname`
