@@ -80,6 +80,8 @@ Each environment, production and staging, has its own scheduling queue. You can 
 
 If you were to schedule the second deploy to the production server, both deployments will run.
 
+Another scenario is that you schedule a deploy for tomorrow morning *but* there are some changes that come through so you commit and push them to GitHub. As long as you push those changes, they will be included in the already scheduled deploy *without having to issue another deploy command.* 
+
 ### Unscheduling
 
 You can clear an environment's queue by running `swoop unschedule`. You'll be prompted for the environment and the sync trigger. The sync trigger is required a security measure — if you need a password to deploy, you need one to cancel deployments.
