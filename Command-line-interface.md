@@ -4,7 +4,7 @@ The second part of Kestrel is how you actually interface with it.
 
 ## 1. Install NodeJS
 
-To install, you need NodeJS, which you can either install with homebrew with
+To install, you need NodeJS, which you can either install with [homebrew](http://brew.sh) with
 
 ````
 brew install node
