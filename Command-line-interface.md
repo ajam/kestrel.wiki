@@ -88,6 +88,10 @@ You can clear an environment's queue by running `swoop unschedule`. You'll be pr
 
 ### Archive
 
-One way to archive repos is to add them as a branch on a predesignated `archive` repo, which you can set in your config. Run `swoop archive` and you'll be asked which branch in your current repo you want to archive and what name you want to give it on the archive repo. For example, `master:2014_projectname` will take the current master branch and give it a proper name on the archive repo.
+One way to archive repos is to add them as a branch on a predesignated `archive` repo, which you can set in your config. Run `swoop archive` and you'll be asked which branch in your current repo you want to archive and what name you want to give it on the archive repo. For example, `master` and `2014_projectname` will take the current master branch and give it a proper name on the archive repo. 
+
+By default, it will look to your `.kestrel/deploy-settings.json` to try and discern from your remote path what year and month this was published in. For instance, if you deploy to `2014/01/projectname` then your archive branch will be called `2014_01_projectname`. If you don't have a month, it will be `2014_projectname`. As you can see, it will replace the `/` with `_`s. 
+
+If you are archiving a branch other than `master`, it will append that branch name to the string preceded by two underscores. For example, `2014_01_projectname__testbranch`.
 
 You can also set this with flags such as `swoop archive -b master:2014_projectname`
