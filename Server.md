@@ -67,7 +67,7 @@ I like to install things in a folder called `tasks` .
 ````
 mkdir tasks
 cd tasks
-git clone https://github.com/ajam/kestrel && cd kestrel
+git clone https://github.com/mhkeller/kestrel && cd kestrel
 sudo npm install
 ````
 
@@ -79,7 +79,7 @@ sudo pip install awscli
 
 ### Configure it
 
-Rename `config.sample.json` to `config.json` and [set your values](https://github.com/ajam/kestrel/#server-configuration). If you want to publish your files to S3, [set up your aws credentials](https://github.com/ajam/kestrel#aws-configuration).
+Rename `config.sample.json` to `config.json` and [set your values](https://github.com/mhkeller/kestrel#server-configuration). If you want to publish your files to S3, [set up your aws credentials](https://github.com/mhkeller/kestrel#aws-configuration).
 
 ### Set up the listening server as a service
 
