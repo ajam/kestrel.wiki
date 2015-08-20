@@ -10,7 +10,7 @@ We'll be creating some permission access tokens so open up a blank text document
 
 ## 1. Create a GitHub access token
 
-To generate an access token, go to the [Applications panel](https://github.com/settings/applications) of your account settings. The permissions it needs are: 
+To generate an access token, go to the [Tokens panel](https://github.com/settings/tokens) of your account settings. The permissions it needs are: 
 
 1. `repo` - used to read and update private repos.
 2. `public_repo`- same as above but for public repos.
