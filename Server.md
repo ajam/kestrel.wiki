@@ -130,6 +130,8 @@ If you go to `http://<your-kestrel-server-url>:9001` you should see something li
 
 ![](https://raw.githubusercontent.com/mhkeller/kestrel/master/assets/kestrel-preview-welcome.png)
 
+***
+
 Now you should follow the [[command-line interface]] set-up to keep going. 
 
 **_You're on a roll!_**
