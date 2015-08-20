@@ -67,8 +67,8 @@ I like to install things in a folder called `tasks` .
 ````
 mkdir tasks
 cd tasks
-git clone https://github.com/mhkeller/snow-owl
-cd snow-owl && sudo npm install
+git clone https://github.com/ajam/kestrel && cd kestrel
+sudo npm install
 ````
 
 ### Install the AWS CLI for publishing to S3
@@ -79,7 +79,7 @@ sudo pip install awscli
 
 ### Configure it
 
-Rename `config.sample.json` to `config.json` and [set your values](https://github.com/mhkeller/snow-owl/#server-configuration). If you want to publish your files to S3, [set up your aws credentials](https://github.com/mhkeller/snow-owl#aws-configuration).
+Rename `config.sample.json` to `config.json` and [set your values](https://github.com/ajam/kestrel/#server-configuration). If you want to publish your files to S3, [set up your aws credentials](https://github.com/ajam/kestrel#aws-configuration).
 
 ### Set up the listening server as a service
 
